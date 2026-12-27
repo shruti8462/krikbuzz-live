@@ -1,0 +1,30 @@
+# Two app instances sharing Postgres and Redis: http://localhost:8081 and :8082
+x-app: &app
+  build: .
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+x-env: &env
+  SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/krikbuzz
+  SPRING_DATASOURCE_USERNAME: krik
+  SPRING_DATASOURCE_PASSWORD: local-only
+  REDIS_ENABLED: "true"
+  REDIS_URL: redis://redis:6379
+  TOKEN_SECRET: local-development-secret
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: krik, POSTGRES_PASSWORD: local-only, POSTGRES_DB: krikbuzz }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "krik"], interval: 2s, retries: 20 }
+  redis:
+    image: redis:7
+  app1:
+    <<: *app
+    ports: ["8081:8080"]
+    environment: *env
+  app2:
+    <<: *app
+    ports: ["8082:8080"]
+    environment:
+      <<: *env
+      SIMULATOR_ENABLED: "false"
