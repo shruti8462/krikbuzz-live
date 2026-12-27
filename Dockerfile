@@ -7,10 +7,11 @@ RUN npm run build
 
 FROM maven:3.9-eclipse-temurin-21 AS api
 WORKDIR /api
+RUN echo '<settings><mirrors><mirror><id>google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2/</url></mirror></mirrors></settings>' > settings.xml
 COPY backend/pom.xml ./
 COPY backend/src ./src
 COPY --from=web /web/dist ./src/main/resources/static
-RUN mvn -B -q package -DskipTests
+RUN mvn -B -q -s settings.xml package -DskipTests
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
