@@ -31,9 +31,11 @@ node loadtest.mjs http://localhost:8080 50 30              # 50 clients, 30 s
 ## Test logins
 | Role | Email | Password |
 |------|-------|----------|
-| admin | _fill in_ | _fill in: a password used only for this demo_ |
-| fan | _sign up on the live link, then fill in_ | _fill in_ |
+| admin | admin@krikbuzz.test | Cps02123@ |
+| fan | any email | sign up on the live link |
 
+Live link: https://krikbuzz-live-7kq2.onrender.com
+The live demo uses the built-in H2 database, so accounts reset when the server restarts.
 ## API notes
 - Overs are numbered 1 to 20. Only the next over with no delivery bowled is open for predictions.
 - `GET /api/matches` returns `{"matches": [...]}`.
@@ -60,4 +62,4 @@ node loadtest.mjs http://localhost:8080 50 30              # 50 clients, 30 s
 | Date | Tool | What it did |
 |------|------|-------------|
 | 26 Dec | Claude | Wrote the initial backend, frontend, tests and docs from the problem statement |
-| _fill in_ | | _your changes_ |
+| 27 Dec | Claude | Fixed the Dockerfile download error and guided the deployment |
